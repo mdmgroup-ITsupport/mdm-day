@@ -1,5 +1,5 @@
 // MDM Day service worker — เปลี่ยน VERSION ทุกครั้งที่อัปเดตไอคอนหรือหน้าเว็บ เพื่อล้างแคชเก่า
-const VERSION="mdm-day-v221";
+const VERSION="mdm-day-v222";
 const CORE=["./","manifest.webmanifest","assets/cert-bg.jpg","assets/logo-cert.jpg","icon-192.png","icon-512.png","apple-touch-icon.png","favicon-32.png","favicon-48.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("mdm-day-")&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
