@@ -777,6 +777,20 @@ main .toast:not(.pop) .p:active{transform:translateY(2px);box-shadow:0 1px 0 #1b
 .tmw{margin:6px 0}.tmw .tmi{margin:0}.tms{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 0 48px}.tms button{border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);border-radius:12px;padding:3px 9px;font:inherit;font-size:12.5px;color:#123D7A;cursor:pointer}.tms button span{font-weight:800;color:#0d6e66}.tms em{font-style:normal;font-weight:700;font-size:11.5px;border-radius:8px;padding:1px 6px;margin-left:2px}.tms em.w{background:#e3f8e9;color:#1c7c3a}.tms em.o{background:#fff3cf;color:#8a5a00}
 .tmt{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.tmt button{flex:1;border:2.5px solid #fff;background:#eef4fc;box-shadow:0 3px 0 #cfe0f5;border-radius:16px;padding:8px 6px;font:inherit;font-weight:800;font-size:12.5px;color:#123D7A;cursor:pointer}.tmt button.on{background:linear-gradient(160deg,#fff4c4,#ffe9a0);box-shadow:0 3px 0 #f1d977}
 .tmo{margin:6px 0}.tmop{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:2.5px solid #fff;background:linear-gradient(160deg,#eaf3ff,#fff 90%);box-shadow:0 3px 0 #cfe0f5;border-radius:16px;padding:9px 12px;font:inherit;color:#123D7A;cursor:pointer}.tmop b{flex:1;font-size:14px}.tmop.on{background:linear-gradient(160deg,#fff4c4,#ffe9a0);box-shadow:0 3px 0 #f1d977}.tmop i{font-style:normal}
+
+/* v220: พื้นหลังพาสเทลนุ่มๆ (ไม่มีแอนิเมชัน ไม่กระทบประสิทธิภาพ) */
+body{background:
+ radial-gradient(520px 340px at 0% 0%,rgba(255,214,231,.75),transparent 70%),
+ radial-gradient(480px 320px at 100% 8%,rgba(255,238,186,.7),transparent 70%),
+ radial-gradient(560px 380px at 100% 100%,rgba(200,240,224,.75),transparent 70%),
+ radial-gradient(520px 360px at 0% 92%,rgba(214,204,255,.6),transparent 70%),
+ linear-gradient(180deg,#bfe0fb 0,#dcefff 280px,#eaf5ff 100%) fixed !important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='%23ffffff'><circle cx='14' cy='18' r='3'/><circle cx='78' cy='44' r='2.2'/><circle cx='40' cy='92' r='2.6'/><circle cx='104' cy='100' r='3'/></g><g fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'><path d='M56 14l4 4m0-4l-4 4'/><path d='M96 70l4 4m0-4l-4 4'/><path d='M18 60l4 4m0-4l-4 4'/></g></svg>");
+ background-size:120px 120px}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;pointer-events:none;opacity:.7;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%23ffffff' fill-opacity='.55' d='M0 200c120-50 240-50 360 0s240 50 360 0 240-50 360 0 240 50 360 0v120H0z'/><path fill='%23cfe8ff' fill-opacity='.55' d='M0 250c140-40 260-40 400 0s260 40 400 0 260-40 400 0 160 20 240 0v70H0z'/></svg>") bottom/100% 100% no-repeat}
+@media print{body::before,body::after{display:none}}
 </style><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 /* v203: เปิดลิงก์ข่าวสารจาก LINE แล้วไม่หลุดไปหน้าแรกแอป */
 try{if(/[?&#]go=news\b/.test(location.search+location.hash)){location.replace("https://mdmgroup-itsupport.github.io/mdm-news/")}else if("launchQueue" in window){launchQueue.setConsumer(function(p){try{var u=p&&p.targetURL;if(u&&/\/news(\.html)?([?#]|$)/.test(u))location.href=u}catch(e){}})}}catch(e){}</script>
