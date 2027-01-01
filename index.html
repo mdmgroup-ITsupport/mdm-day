@@ -803,6 +803,15 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
 #pwaHelp ol{margin:0 0 12px;padding-left:20px}
 #pwaHelp button{width:100%;height:38px;border:0;border-radius:12px;background:#39B9EE;color:#fff;font-weight:700;font-size:14px}
 @media print{#pwaBtn,#pwaHelp{display:none!important}}
+/* v225 เมนูล่างเตี้ยลง (ไม่มีป้าย Netlify แล้ว จึงไม่ต้องยกขึ้น) */
+:root{--nf:0px}
+@media(max-width:767px){
+nav{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important;border-radius:16px 16px 0 0}
+nav button{padding:3px 2px!important;font-size:10px}
+nav .ci{width:24px!important;height:24px!important;margin-bottom:0!important}
+body.hasnav{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
+#popq{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
 </style><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 /* v203: เปิดลิงก์ข่าวสารจาก LINE แล้วไม่หลุดไปหน้าแรกแอป */
 try{if(/[?&#]go=news\b/.test(location.search+location.hash)){location.replace("https://mdmgroup-itsupport.github.io/mdm-news/")}else if("launchQueue" in window){launchQueue.setConsumer(function(p){try{var u=p&&p.targetURL;if(u&&/\/news(\.html)?([?#]|$)/.test(u))location.href=u}catch(e){}})}}catch(e){}</script>
