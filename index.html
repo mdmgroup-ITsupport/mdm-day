@@ -793,8 +793,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
 @media print{body::before,body::after{display:none}}
 
 /* v222 ปุ่มติดตั้งแอปเล็กๆ มุมบนขวา */
-#pwaBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:22px;z-index:350;display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#39B9EE,#1265B5);box-shadow:0 3px 10px rgba(18,101,181,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:pwaPulse 2s ease-out 3}
-#pwaBtn.on{display:inline-flex}
+#pwaBtn{position:absolute;top:0;left:0;z-index:150;display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#39B9EE,#1265B5);box-shadow:0 3px 10px rgba(18,101,181,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:pwaPulse 2s ease-out 3}
+#pwaBtn.on.ph{display:inline-flex}
 #pwaBtn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pwaPulse{0%{box-shadow:0 3px 10px rgba(18,101,181,.45),0 0 0 0 rgba(57,185,238,.7)}100%{box-shadow:0 3px 10px rgba(18,101,181,.45),0 0 0 14px rgba(57,185,238,0)}}
 #pwaHelp{position:fixed;inset:0;z-index:450;background:rgba(18,61,122,.35);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -2576,15 +2576,20 @@ var inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||
 var dp=null,ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 var b=document.createElement('button');b.id='pwaBtn';b.type='button';b.setAttribute('aria-label','ติดตั้งแอป MDM Day ลงเครื่อง');
 b.title='ติดตั้งแอป MDM Day ลงเครื่อง';b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-function show(){b.classList.add('on')}
+var want=false;function show(){want=true;place()}
+function place(){try{var a=document.querySelector('.hd2 .bn img')||document.querySelector('.lg .mk')||document.querySelector('.lg .co img');
+if(!want||!a||!a.offsetWidth){b.classList.remove('ph');return}
+var r=a.getBoundingClientRect(),x=r.left-48,y=r.top+Math.max(0,(r.height-40)/2);if(x<6){x=6;y=r.top+2}
+b.style.left=(x+window.scrollX)+'px';b.style.top=(y+window.scrollY)+'px';b.classList.add('on','ph')}catch(e){}}
+setInterval(place,400);window.addEventListener('resize',place);
 function help(){var h=document.createElement('div');h.id='pwaHelp';var st=ios?'<li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ที่แถบล่างของ Safari</li><li>เลื่อนลงแล้วเลือก <b>เพิ่มลงในหน้าจอโฮม</b></li><li>แตะ <b>เพิ่ม</b> มุมบนขวา</li>':(/Android/.test(ua)?'<li>เปิดเมนู <b>⋮</b> ของ Chrome</li><li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li><li>กด <b>ติดตั้ง</b></li>':'<li>ดูที่ช่อง address bar ด้านบนขวา หาไอคอน <b>ติดตั้ง</b> (หน้าจอมีลูกศรลง) หรือปุ่ม <b>เปิดในแอป</b> ถ้าติดตั้งไว้แล้ว</li><li>หรือเมนู <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b></li><li>กด <b>ติดตั้ง</b> แล้วเลือกสร้างทางลัดบน Desktop ได้</li>');
 h.innerHTML='<div class="bx" role="dialog"><h4>ติดตั้ง MDM Day ลงเครื่อง</h4><ol>'+st+'</ol><button type="button" id="pwaOk">เข้าใจแล้ว</button></div>';
 h.onclick=function(e){if(e.target===h||e.target.id=='pwaOk')h.remove()};document.body.appendChild(h)}
-b.onclick=function(e){if(dp){var p=dp;dp=null;p.prompt();p.userChoice.then(function(){b.classList.remove('on')}).catch(function(){})}else help()};
+b.onclick=function(e){if(dp){var p=dp;dp=null;p.prompt();p.userChoice.then(function(){want=false;place()}).catch(function(){})}else help()};
 function add(){if(!document.body)return setTimeout(add,100);document.body.appendChild(b);if(ios)show()}
 add();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
-window.addEventListener('appinstalled',function(){b.classList.remove('on')});
+window.addEventListener('appinstalled',function(){want=false;b.classList.remove('on','ph')});
 setTimeout(show,2500);
 }catch(e){}})();
 </script></body></html>
